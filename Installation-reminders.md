@@ -12,4 +12,4 @@ I am no expert on the persistence of iptables using netfilter-persistent, but ju
 
 `if [ $(/sbin/iptables -wnL|grep -wc ESTABLISHED) -gt 0 ]; then /etc/init.d/netfilter-persistent save;fi`
 
-Also,be sure your /etc/init.d/netfilter-persistent file exists and contains some scripting; the default, at least.
+Also,be sure your /etc/init.d/netfilter-persistent file exists and contains some scripting; the default, at least.  Lastly, see http://stackoverflow.com/questions/30818931/debian-8-iptables-persistent
