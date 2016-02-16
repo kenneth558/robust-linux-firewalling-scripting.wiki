@@ -73,9 +73,9 @@ SHELL=/bin/bash
 
 @reboot nice -n15 /usr/bin/tail -F -n 0 /var/log/kern.log|/bin/grep --line-buffered ' SRC='|stdbuf -o0 /bin/grep -v 'SRC=10.'|stdbuf -o0 grep -v 'SRC=0.0.0.0'|stdbuf -o0 grep -v 'SRC=127.0.0.1'|stdbuf -o0 /bin/grep -v 'SRC=192.168.'|stdbuf -o0 awk '{for (i=4;i<=NF;i++) {if ($i ~ "^SRC=") {{gsub("SRC=","",$i); printf $i" \""} printf "kern.log "$1" "$2" "$3; for (i=i;i<=NF;i++) {if ($i ~ "^PROTO=" || $i ~ "^SPT=" || $i ~ "^DPT") {printf " "$i}} print "\""}}}'|xargs -l1 /home/homeowner/blacklistme.sh >/dev/null 2>&1
 
-# */3 * * * * if [ $(/bin/ps aux|/bin/grep "/usr/sbin/knockd -d -i eth0"|/bin/grep -vc grep) -lt 1 ] || [ $(/usr/bin/tail -n-1 /var/log/knockd.log|/bin/grep -c shutting) -gt 0 ] && [ $(/bin/ps aux|/bin/grep sshd:|/bin/grep -vc root) -eq 0 ]; then /etc/init.d/knockd stop;/bin/sleep 1;/etc/init.d/knockd start;fi >/dev/null 2>&1
+ # */3 * * * * if [ $(/bin/ps aux|/bin/grep "/usr/sbin/knockd -d -i eth0"|/bin/grep -vc grep) -lt 1 ] || [ $(/usr/bin/tail -n-1 /var/log/knockd.log|/bin/grep -c shutting) -gt 0 ] && [ $(/bin/ps aux|/bin/grep sshd:|/bin/grep -vc root) -eq 0 ]; then /etc/init.d/knockd stop;/bin/sleep 1;/etc/init.d/knockd start;fi >/dev/null 2>&1
 
-# 10 * * * * nice -n19 /home/homeowner/email_fetch_parse >/dev/null 2>&1
+ # 10 * * * * nice -n19 /home/homeowner/email_fetch_parse >/dev/null 2>&1
 
 Explaining the crontab entries
 
@@ -87,9 +87,9 @@ reboot nice -n19 inotifywait... … /var/lib/dhcp/dhclient.eth0.leases... For dy
 
 @reboot nice -n15 /usr/bin/tail -F…..This line is THE heartbeat of both the dynamic building of the optional blacklist and the detection of the port knock that triggers the email reading. You might find it very useful to know the port numbers that probers are hitting, especially if you decide to craft a port-knocking sequence and want to avoid the popularly-hit ports, so you would allow blacklistme.sh to create a running blacklist in iptables. However, if you decide against using the dynamically-built blacklist, make that change in blacklistme.sh so that the email-reader knocks still get detected in blacklistme.sh when this command sends the log entry there. IF YOU HATE ZOMBIES, YOU'LL BE ANNOYED THAT THIS LINE PRODUCES ONE. I have tried very hard to stop this line from producing a zombie but to no avail. Thankfully, it will only produce one, not adding any more on subsequent runs. It happens the first time after each reboot and then this tail -F command getting caught up, so to speak. The zombie will appear then the next probe that comes in when this line launches the blacklistme.sh script. Even developing a workaround (to make the zombies go away after their creation) was hardly worth my time. I am very interested in any scripting technique you could suggest that would be a true solution here, not just a workaround nor just your guess. You might check if the answer lies somewhere in my use of stdbuf -o0, but if you remove that, this line stops running in the background. Zombies aren't harmful.
 
-# */3 * * * * if [ $(/bin/ps aux|/bin/grep "/usr/sbin/knockd…. After experiencing knockd quitting unpredictably, several times, I had to put this line in. It was the most sensible way I could detect a knockd quit and then to restart it. Whether knockd updates will some day remove the need for this line or ruin its function is something to deal with when/if it happens, as far as I'm concerned right now. If you want to use knockd, uncomment this line.
+ # */3 * * * * if [ $(/bin/ps aux|/bin/grep "/usr/sbin/knockd…. After experiencing knockd quitting unpredictably, several times, I had to put this line in. It was the most sensible way I could detect a knockd quit and then to restart it. Whether knockd updates will some day remove the need for this line or ruin its function is something to deal with when/if it happens, as far as I'm concerned right now. If you want to use knockd, uncomment this line.
 
-# 10 * * * * nice -n19 /home/homeowner/email_fetch_parse… In case port knocking is totally unsuccessful including the knock to get your email fetched and parsed, you'll still know the system will read its emails every hour:10. By default this is not enabled, but you might want it to be if you travel.
+ # 10 * * * * nice -n19 /home/homeowner/email_fetch_parse… In case port knocking is totally unsuccessful including the knock to get your email fetched and parsed, you'll still know the system will read its emails every hour:10. By default this is not enabled, but you might want it to be if you travel.
 
 Shell script files, adjust details for your situation. All go in home directory
 
