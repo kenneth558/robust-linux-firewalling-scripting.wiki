@@ -2,7 +2,7 @@ I haven't gotten around to making an installation helper, so you'll need to manu
 
  -- your email addresses
 
- -- your home directory names.  I have left it as "/home/homeowner", and this occurs MANY places in most or all the scripts.  When cron launches tasks belonging to root, the default directory they run in is "/root".  It may make your life simpler to put all these scripts there and then remove all references that you find in the scripts to any directories at all.  If you do that, be sure also to adjust the crontab entries as well!
+ -- your home directory names.  I have left it as "/home/homeowner", and this occurs MANY places in most or all the scripts.  When cron launches tasks belonging to root, the default directory they run in is "/root".  It may make your life simpler to put all these scripts there and then remove all references that you find in the scripts to any directories at all.  If you do that, be sure also to adjust the crontab entries to reflect that as well!
 
  -- your iptables rules.  I have suggested some that assume your internet side interface is names "eth0", and that you have no other interface, although I might have overlooked a reference in them to my eth1 interface.
 
