@@ -3,8 +3,9 @@ Welcome to the robust-linux-firewalling-scripting wiki!
 Linux iptables plus scripting firewall
 
 # HACKER-PROOF FIREWALL FOR YOUR “OWNER-ACCESS-ONLY” LINUX SERVER: USES IPTABLES AND ROBUST SHELL SCRIPTING
+            (NOT COMPATIBLE WITH MACs NOR BSD SYSTEMS DUE TO IPTABLES AND CRONTAB INCOMPATIBILITIES)
 
-Bare minimum packages and whitelist-only access to your Linux home surveillance &/or automation system
+Lightweight, whitelist-only access to your Linux home surveillance &/or automation system
 
 No hackers can get any data or communication at all out of your system when this firewalling solution is installed on it:
 
